@@ -1,14 +1,22 @@
 # Proofboard
 
+
 **Stateful work, made inspectable.** Proofboard is a browser demo of shared memory for a multi-step AI workflow. It gives each specialist a common board, connects artifacts to sample sources, and shows when a human review checkpoint is needed.
+
 
 This project is prepared for the **IRYS Presents Prove & Build** event, around its two roadmap tracks: **Challenge 01 — Prove the Value** and **Challenge 02 — Build & Contribute**.
 
+
 ## Open the demo
+
 
 Open `index.html` in a current browser. No install, account, API key, server, network connection, or build step is required. Choose a scenario, role mix, work style, citation rule, and reviewer gate, then click **Run the workflow**. Record local sign-off if enabled, enter measured values in the paired-run calculator, and export a JSON record or Markdown report. Use **Reset demo** to replay a scenario. Settings and synthetic run history are autosaved in this browser only. The interface uses fictional sample matter data only; do not replace it with real client or personal information.
 
+
+The public deployment is available at [proofboard-irys on GitHub Pages](https://kartikkumarbadgujar.github.io/proofboard-irys/). The source and submission materials are in the [public GitHub repository](https://github.com/kartikkumarbadgujar/proofboard-irys).
+
 ## What it demonstrates
+
 
 - Specialists publish small artifacts to a common state rather than handing off opaque summaries.
 - Each artifact carries a source label and a timestamp.
@@ -23,7 +31,9 @@ Open `index.html` in a current browser. No install, account, API key, server, ne
 - Smooth in-page navigation, active-section highlighting, reading progress, and a back-to-top control.
 - Local browser autosave for workflow settings, sample board state, calculator values, and the most recent run history.
 
+
 ## Files
+
 
 - `index.html` — accessible, responsive single-page demo.
 - `styles.css`, `interactive.css`, `professional.css`, `motion.css`, and `polish.css` — responsive layout, professional theme, motion, and navigation styling.
@@ -38,10 +48,8 @@ Open `index.html` in a current browser. No install, account, API key, server, ne
 - `MEASUREMENT_PROTOCOL.md` — paired-run conditions, scoring rubric, and reporting limits.
 - `LICENSE` — MIT License.
 
+
 ## Design boundary
 
+
 The event dashboard describes access to the IRYS platform at [irys.ai](https://www.irys.ai/) for seven days after sign-up. Proofboard itself has no API integration and does not upload files or call a model. A separate, private IRYS chat reviewed two attached fictional source files. Its answer cited both source files inline, while the separate Sources & Citations panel showed 0 citations from 0 sources and the extracted-facts panel showed 0 facts. This is one observed run, not evidence of a general platform limitation. See [IRYS_RUN_NOTES.md](IRYS_RUN_NOTES.md). No real matter data was used and the demo makes no legal recommendations.
-
-## Reference
-
-The event Resources tab suggests [dl1683/irys-stateful-swarms](https://github.com/dl1683/irys-stateful-swarms) and other repositories. Proofboard is a standalone demonstration inspired by the public project’s shared-blackboard approach; it is not a fork and does not claim compatibility with its code or APIs.
