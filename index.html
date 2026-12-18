@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <title>Proofboard — Stateful work, made inspectable</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="interactive.css">
+  <link rel="stylesheet" href="professional.css">
+  <link rel="stylesheet" href="motion.css">
+  <link rel="stylesheet" href="polish.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="rail">
+      <a class="brand" href="#top" aria-label="Proofboard home"><span class="brand-mark">P</span><span>proofboard</span></a>
+      <div class="workspace"><span class="workspace-icon">N</span><span><small>WORKSPACE</small><b>Northstar Legal</b></span><span class="chevron">⌄</span></div>
+      <nav aria-label="Primary navigation">
+        <a class="nav-item active" href="#overview"><span>◫</span> Overview</a>
+        <a class="nav-item" href="#board"><span>▤</span> Shared board <i>03</i></a>
+        <a class="nav-item" href="#liveRun"><span>✦</span> IRYS sample run</a>
+        <a class="nav-item" href="#proof"><span>◈</span> Proof trail</a>
+        <a class="nav-item" href="#value"><span>◷</span> Value report</a>
+        <a class="nav-item" href="#history"><span>↺</span> Run log</a>
+      </nav>
+      <div class="rail-bottom"><div class="avatar">KK</div><span><b>Kartik Kumar</b><small>Event project · demo</small></span><span class="dots">···</span></div>
+    </aside>
+
+    <main id="top" tabindex="-1">
+      <div class="page-progress" role="progressbar" aria-label="Page reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="scrollProgressBar"></span></div>
+      <header class="topbar"><div class="crumb">Projects <span>/</span> <b>Proofboard</b></div><div class="top-actions"><span class="saved" id="saveStatus" title="Settings and synthetic run history are stored in this browser"><span class="pulse"></span> Saved on this device</span><button class="icon-button" aria-label="Notifications">♧</button><div class="avatar small">KK</div></div></header>
+
+      <section class="hero" id="overview">
+        <div class="hero-copy"><div class="eyebrow"><span class="eyebrow-dot"></span> IRYS · PROVE &amp; BUILD</div><h1>Good work should<br><em>compound.</em></h1><p>Proofboard gives every specialist one shared memory. Follow the evidence, see each handoff, and make the value of a stateful swarm easy to inspect.</p><div class="hero-actions"><button id="runButton" class="primary-button"><span>▶</span> Run the workflow</button><a class="text-link" href="#board">Explore the shared board <span>↘</span></a></div></div>
+        <div class="hero-art" aria-label="A shared evidence network illustration"><canvas id="neuralCanvas" aria-hidden="true"></canvas><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div><div class="wire wire-a"></div><div class="wire wire-b"></div><div class="wire wire-c"></div><div class="node node-center"><span>PB</span><small>SHARED<br>MEMORY</small></div><div class="node node-1"><span>R</span></div><div class="node node-2"><span>A</span></div><div class="node node-3"><span>S</span></div><div class="node node-4"><span>✓</span></div><div class="art-label label-one">Research</div><div class="art-label label-two">Review</div><div class="art-label label-three">Synthesis</div></div>
+      </section>
+
+      <section class="stat-grid" aria-label="Workflow status">
+        <article class="stat-card"><div class="stat-top"><span>WORKFLOW</span><span class="tag tag-blue">SAMPLE MATTER</span></div><b class="stat-main" id="scenarioStat">Contract review</b><small id="scenarioMeta">Consumer terms · matter PB-024</small></article>
+        <article class="stat-card"><div class="stat-top"><span>SHARED ARTIFACTS</span><span class="stat-icon violet">▤</span></div><b class="stat-number" id="artifactCount">03</b><small>Published to the blackboard</small></article>
+        <article class="stat-card"><div class="stat-top"><span>EVIDENCE LINKS</span><span class="stat-icon green">↗</span></div><b class="stat-number" id="evidenceCount">06</b><small>Claims tied to source records</small></article>
+        <article class="stat-card"><div class="stat-top"><span>REVIEW STATE</span><span class="status-pill"><i></i><span id="reviewState">Ready to inspect</span></span></div><b class="stat-main">Human review</b><small>Final judgment stays with a person</small></article>
+      </section>
+
+      <section class="config-section" aria-labelledby="configTitle">
+        <div class="config-heading"><div><div class="eyebrow muted">RUN CONFIGURATION</div><h2 id="configTitle">Shape the experiment.</h2><p>Change the task and workflow policy, then replay the same synthetic evidence set.</p></div><span class="tag tag-amber">LOCAL · SYNTHETIC DATA</span></div>
+        <div class="config-grid">
+          <label class="control-card"><span class="control-label">SAMPLE SCENARIO</span><select id="scenarioSelect"><option value="contract">Consumer contract review</option><option value="vendor">Vendor security review</option><option value="policy">Policy change audit</option></select><small id="scenarioDescription">Compare clauses and preserve open questions.</small></label>
+          <label class="control-card"><span class="control-label">WORK STYLE</span><select id="workStyle"><option value="balanced">Balanced · default</option><option value="fast">Fast · fewer checks</option><option value="careful">Careful · verify sources</option></select><small id="styleDescription">Balanced source coverage and handoff detail.</small></label>
+          <label class="control-card"><span class="control-label">MOTION INTENSITY</span><select id="motionIntensity"><option value="cinematic">Cinematic · subtle</option><option value="electric">Electric · lively</option><option value="hyper" selected>Hyper · full energy</option></select><small>Ambient energy and transition speed.</small></label>
+          <div class="control-card role-card"><span class="control-label">SPECIALIST ROLES</span><label class="check-row"><input type="checkbox" id="roleResearch" checked><span class="fake-check"></span><span>Researcher <small>Find source passages</small></span></label><label class="check-row"><input type="checkbox" id="roleAnalyst" checked><span class="fake-check"></span><span>Analyst <small>Compare and flag gaps</small></span></label><label class="check-row"><input type="checkbox" id="roleSynthesis" checked><span class="fake-check"></span><span>Synthesizer <small>Draft with citations</small></span></label></div>
+          <div class="control-card policy-card"><span class="control-label">REVIEW POLICY</span><label class="switch-row"><span><b>Require citations</b><small>Hold unsupported claims</small></span><input type="checkbox" id="strictCitations" checked><span class="switch"></span></label><label class="switch-row"><span><b>Human sign-off</b><small>Keep final decision with reviewer</small></span><input type="checkbox" id="humanGate" checked><span class="switch"></span></label><div class="speed-row"><label for="runSpeed">Replay speed</label><select id="runSpeed"><option value="850">Cinematic</option><option value="400">Quick</option><option value="0">Instant</option></select></div></div>
+        </div>
+      </section>
+
+      <section class="section-head" id="board"><div><div class="eyebrow muted">01 / SHARED STATE</div><h2>One board. Every handoff.</h2><p>Each specialist adds a small, source-linked artifact. Later steps can build on what is already known.</p></div><button class="quiet-button" id="resetButton">Reset demo <span>↺</span></button></section>
+      <section class="board-layout">
+        <div class="board-card">
+          <div class="card-heading"><div><span class="card-icon">▤</span><span><b>Shared blackboard</b><small>Latest published work</small></span></div><span class="live-label"><i></i> LIVE DEMO</span></div>
+          <div id="artifactList" class="artifact-list"></div>
+          <div class="board-footer"><span id="roleAvatars"><span class="avatar agent researcher">R</span><span class="avatar agent analyst">A</span><span class="avatar agent synth">S</span></span><span id="roleSummary">3 specialist roles <b>·</b> 1 shared state</span><span class="lock">⌑ Local to this browser</span></div>
+        </div>
+        <aside class="flow-card"><div class="card-heading"><div><span class="card-icon flow-icon">⌘</span><span><b>Work in motion</b><small id="flowSubtitle">Sequential, inspectable handoffs</small></span></div></div><div class="flow-list" id="flowList"></div><div class="flow-note"><span>✦</span><p><b id="flowNoteTitle">Context carries forward.</b><br><span id="flowNoteText">Every role reads from the same local board.</span></p></div><button id="approveButton" class="approve-button" hidden>✓ Record human sign-off</button></aside>
+      </section>
+
+      <section class="live-run-section" id="liveRun"><div class="section-head compact"><div><div class="eyebrow muted">02 / REAL PLATFORM OBSERVATION</div><h2>IRYS drafted it. Provenance still needs work.</h2><p>One live, synthetic run makes the next experiment specific.</p></div><span class="tag tag-green">OBSERVED · DEC 18, 2026</span></div>
+        <div class="live-run-grid"><article class="observed-card"><div class="observed-head"><span class="observed-icon">✦</span><span><b>Vendor review brief</b><small>Generated in IRYS from a fictional DPA excerpt and checklist</small></span><span class="observed-badge">1 SAMPLE RUN</span></div><div class="observed-summary"><div class="summary-row"><span class="summary-mark">01</span><p><b>Retention terms extracted</b><br>Production deletion within 90 days; encrypted backups up to 180 days. <span class="inline-cite">Source A · §8</span></p></div><div class="summary-row"><span class="summary-mark">02</span><p><b>Checklist gaps surfaced</b><br>Subprocessor list missing; access evidence pending; incident-notice period and model-training use unknown. <span class="inline-cite">Source B · items 1–4</span></p></div><div class="reviewer-note"><b>Reviewer note</b><span>Response explicitly said the brief reflects only supplied excerpts and makes no legal conclusion.</span></div></div><div class="observed-footer"><span>Prompt submitted: 1 question</span><span>Answer generated: Dec 18, 2026 · 1:56 PM</span></div></article>
+          <aside class="citation-audit"><div class="audit-head"><div><span class="audit-kicker">CITATION AUDIT</span><b>Text labels ≠ indexed sources</b></div><span class="audit-flag">GAP FOUND</span></div><div class="audit-numbers"><div><small>INLINE LABELS IN ANSWER</small><b>2</b><span>Source A §8 · Source B items</span></div><div class="audit-zero"><small>IRYS STRUCTURED CITATIONS</small><b>0</b><span>Sources &amp; Citations panel</span></div></div><div class="audit-callout"><span>↗</span><p><b>Next experiment</b><br>Provide the same fictional evidence as source files, rerun the prompt, then compare inline labels with the platform citation panel.</p></div><small class="audit-caveat">Single synthetic run. This observation does not establish a general IRYS limitation.</small></aside>
+        </div>
+      </section>
+
+      <section class="proof-section" id="proof"><div class="section-head compact"><div><div class="eyebrow muted">03 / PROVENANCE</div><h2>Show the path to the answer.</h2><p>Claims stay connected to the source and the step that produced them.</p></div><div class="proof-legend"><span><i class="legend-dot green-dot"></i> Source linked</span><span><i class="legend-dot purple-dot"></i> Human checkpoint</span></div></div>
+        <div class="proof-card"><div class="proof-table-head"><span>CLAIM / ARTIFACT</span><span>SOURCE RECORD</span><span>PRODUCED BY</span><span>FINGERPRINT</span></div><div id="proofRows"></div><div class="proof-note"><span>◈</span><span>Fingerprints identify this demo’s event records. They are not on-chain receipts or proof of external storage.</span><a href="#about">How this works ↗</a></div></div>
+      </section>
+
+      <section class="value-section" id="value"><div class="section-head compact"><div><div class="eyebrow muted">04 / PROVE THE VALUE</div><h2>Bring your own run data.</h2><p>Compare a baseline with a stateful run. Results calculate in this browser and export with your inputs.</p></div><span class="tag tag-amber">NO RESULTS PRE-FILLED</span></div>
+        <div class="experiment-card"><div class="experiment-intro"><div class="experiment-icon">∿</div><div><b>Paired-run evaluator</b><small>Use the same task and review checklist for both runs.</small></div><span class="local-badge">LOCAL CALCULATOR</span></div><div class="experiment-inputs"><label>Baseline review time <span><input id="baselineMinutes" type="number" min="0" max="10000" value="45"> <i>min</i></span></label><label>Stateful workflow time <span><input id="swarmMinutes" type="number" min="0" max="10000" value="30"> <i>min</i></span></label><label>Checklist criteria <span><input id="criteriaTotal" type="number" min="1" max="1000" value="10"> <i>items</i></span></label><label>Criteria with cited evidence <span><input id="criteriaCovered" type="number" min="0" max="1000" value="8"> <i>items</i></span></label><button id="calculateButton" class="primary-button">Calculate comparison <span>→</span></button></div><div class="results-grid" id="resultsGrid"><div><small>TIME DIFFERENCE</small><b id="timeResult">—</b><span id="timeContext">Enter run measurements</span></div><div><small>EVIDENCE COVERAGE</small><b id="coverageResult">—</b><span id="coverageContext">Cited criteria / total</span></div><div><small>VALUE INTERPRETATION</small><b id="interpretation">Awaiting inputs</b><span id="interpretationContext">No outcome is assumed</span></div></div><div class="experiment-disclaimer">Enter measured values from a controlled, approved task. The calculator reports arithmetic only; it does not validate output quality, causality, or benchmark significance.</div></div>
+      </section>
+
+      <section class="history-section" id="history"><div class="section-head compact"><div><div class="eyebrow muted">05 / REPRODUCIBILITY</div><h2>Your local run log.</h2><p>Configuration snapshots stay in this tab until you export them.</p></div><div class="export-actions"><button id="exportJson" class="quiet-button">Export JSON ↓</button><button id="exportMarkdown" class="quiet-button">Export report ↓</button></div></div><div class="history-card"><div class="history-row history-header"><span>RUN</span><span>SCENARIO</span><span>CONFIGURATION</span><span>ARTIFACTS</span><span>STATUS</span></div><div id="historyList"><div class="empty-history">No workflow runs yet. Configure an experiment and run it to create a local record.</div></div></div></section>
+
+      <section class="about-section" id="about"><div class="about-mark">PB</div><div><div class="eyebrow muted">WHAT THIS DEMO IS</div><h3>A small proof of the shared-memory idea.</h3><p>Proofboard is a browser-only prototype for the IRYS “Prove &amp; Build” event. It demonstrates an append-only, source-aware handoff pattern inspired by the public stateful-swarms repository. One synthetic task was run manually in the IRYS platform and summarized above. Proofboard has no API integration, does not upload files or call an AI model, and does not claim benchmark results.</p><div class="about-links"><a href="https://github.com/dl1683/irys-stateful-swarms" target="_blank" rel="noreferrer">Reference repository ↗</a><a href="https://www.irys.ai/" target="_blank" rel="noreferrer">IRYS platform ↗</a></div></div></section>
+      <footer><span>PROOFBOARD <b>·</b> IRYS PROVE &amp; BUILD DEMO</span><span>Built for inspectable, responsible collaboration <span class="footer-spark">✳</span></span></footer>
+    </main>
+  </div>
+  <button id="backToTop" class="back-to-top" aria-label="Back to top" title="Back to top">↑</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+  <script src="motion.js"></script>
+  <script src="polish.js"></script>
+</body>
+</html>
